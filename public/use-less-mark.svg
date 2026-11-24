@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Use Less</title>
+  <desc id="desc">A reduced plate whose remaining shape forms a U and whose removed portion forms an L</desc>
+  <defs>
+    <mask id="reduced-plate">
+      <circle cx="32" cy="32" r="28" fill="white"/>
+      <path d="M34 1h29v31H48V17H34z" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#b9543b"/>
+  <circle cx="32" cy="32" r="26" fill="#1e3027" mask="url(#reduced-plate)"/>
+  <path d="M17 23v10c0 10 5.5 16 15 16 6.5 0 11-2.8 13.4-8" fill="none" stroke="#e7c980" stroke-width="5" stroke-linecap="round"/>
+  <path d="M37 10h15v15" fill="none" stroke="#687c6d" stroke-width="5" stroke-linecap="square"/>
+  <path d="M11 50h12M8 55h8" stroke="#b9543b" stroke-width="3" stroke-linecap="round"/>
+</svg>
