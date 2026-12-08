@@ -6,7 +6,7 @@ import { ArrowLeft, Search, ShoppingBasket, Plus, Minus, Trash2, Store, SlidersH
 type Product = { id:string; name:string; category:string; size:string; price:number; source:'listed'|'estimate' };
 type Line = { product:Product; quantity:number };
 const products:Product[] = [
-{id:'5alive',name:'5 Alive Pulpy',category:'Beverages',size:'85cl PET',price:990,source:'listed'},
+{id:'5alive',name:'5 Alive Pulpy',category:'Dry groceries',size:'85cl PET',price:990,source:'listed'},
 {id:'coke1l',name:'Coca-Cola',category:'Beverages',size:'1 litre PET',price:560,source:'listed'},
 {id:'coke35',name:'Coca-Cola',category:'Beverages',size:'35cl PET',price:239,source:'listed'},
 {id:'maltina',name:'Maltina',category:'Beverages',size:'33cl can',price:544,source:'listed'},
@@ -17,9 +17,9 @@ const products:Product[] = [
 {id:'dano',name:'Dano Cool Cow Milk',category:'Dry groceries',size:'380g sachet',price:3034,source:'listed'},
 {id:'oats',name:'Quaker Quick Cooking White Oats',category:'Dry groceries',size:'500g tin',price:3650,source:'listed'},
 {id:'cadbury',name:'Cadbury Hot Chocolate 3 in 1',category:'Dry groceries',size:'30g sachet',price:295,source:'listed'},
-{id:'mcvities',name:'McVitie’s Crackers',category:'Snacks & confectionery',size:'68g pack',price:330,source:'listed'},
+{id:'mcvities',name:'McVitie’s Crackers',category:'Dry groceries',size:'68g pack',price:330,source:'listed'},
 {id:'vitals',name:'Vitals Ginger Garlic Powder',category:'Wet groceries',size:'5g sachet',price:50,source:'listed'},
-{id:'goat',name:'MSQ Goat Meat Pepper Sauce',category:'Prepared food',size:'1 portion',price:2500,source:'listed'},
+{id:'goat',name:'MSQ Goat Meat Pepper Sauce',category:'Wet groceries',size:'1 portion',price:2500,source:'listed'},
 {id:'rice-stew',name:'MSQ White Rice and Stew',category:'Prepared food',size:'1 portion',price:1300,source:'listed'},
 {id:'egg',name:'MSQ Boiled Egg',category:'Prepared food',size:'1 piece',price:400,source:'listed'},
 {id:'asun',name:'MSQ Asun Rice',category:'Prepared food',size:'1 portion',price:4350,source:'listed'},
@@ -36,19 +36,19 @@ const products:Product[] = [
 {id:'tomato',name:'Fresh Tomatoes',category:'Fresh food',size:'1kg basket',price:2800,source:'estimate'},
 {id:'onion',name:'Fresh Onions',category:'Fresh food',size:'1kg',price:1800,source:'estimate'},
 {id:'potato',name:'Irish Potatoes',category:'Fresh food',size:'1kg',price:2200,source:'estimate'},
-{id:'bread',name:'Sliced Sandwich Bread',category:'Bakery',size:'1 loaf',price:1800,source:'estimate'},
-{id:'butter',name:'Butter',category:'Dairy & chilled',size:'200g block',price:4200,source:'estimate'},
+{id:'bread',name:'Sliced Sandwich Bread',category:'Fresh food',size:'1 loaf',price:1800,source:'estimate'},
+{id:'butter',name:'Butter',category:'Fresh food',size:'200g block',price:4200,source:'estimate'},
 {id:'yoghurt',name:'Drinking Yoghurt',category:'Dairy & chilled',size:'1 litre',price:2800,source:'estimate'},
-{id:'detergent',name:'Detergent Powder',category:'Home care',size:'1kg pack',price:3500,source:'estimate'},
+{id:'detergent',name:'Detergent Powder',category:'Non-food',size:'1kg pack',price:3500,source:'estimate'},
 {id:'bleach',name:'Household Bleach',category:'Home care',size:'1 litre',price:1300,source:'estimate'},
 {id:'tissue',name:'Toilet Tissue',category:'Home care',size:'4 rolls',price:1800,source:'estimate'},
 {id:'dishwash',name:'Dishwashing Liquid',category:'Home care',size:'750ml',price:2200,source:'estimate'},
 {id:'soap',name:'Bathing Soap',category:'Body care',size:'100g bar',price:850,source:'estimate'},
 {id:'toothpaste',name:'Pepsodent Toothpaste',category:'Body care',size:'140g tube',price:1800,source:'estimate'},
 {id:'lotion',name:'Body Lotion',category:'Body care',size:'400ml bottle',price:4200,source:'estimate'},
-{id:'diapers',name:'Baby Diapers',category:'Baby care',size:'small pack',price:6500,source:'estimate'},
+{id:'diapers',name:'Baby Diapers',category:'Non-food',size:'small pack',price:6500,source:'estimate'},
 ];
-const categories=['All products','Fresh food','Wet groceries','Dry groceries','Beverages','Snacks & confectionery','Prepared food','Bakery','Dairy & chilled','Home care','Body care','Baby care'];
+const categories=['All products','Fresh food','Wet groceries','Dry groceries','Appliance & tools','Non-food','Body care'];
 const money=(n:number)=>'₦'+Math.round(n).toLocaleString('en-NG');
 export default function Supermarket({onBack}:{onBack:()=>void}) {
  const [category,setCategory]=useState('All products'),[query,setQuery]=useState(''),[cart,setCart]=useState<Record<string,Line>>({}),[budget,setBudget]=useState('50000'),[showCart,setShowCart]=useState(false),[sort,setSort]=useState('featured');
@@ -62,7 +62,7 @@ export default function Supermarket({onBack}:{onBack:()=>void}) {
  <div className="supermarket-toolbar"><div className="supermarket-search"><Search size={18}/><input placeholder="Search rice, milk, detergent..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</div><label className="supermarket-sort"><SlidersHorizontal size={15}/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
  <div className="supermarket-layout"><aside className="supermarket-categories"><b>SHOP BY CATEGORY</b>{categories.map(c=><button key={c} className={category===c?'active':''} onClick={()=>setCategory(c)}>{c}<span>{c==='All products'?products.length:products.filter(p=>p.category===c).length}</span></button>)}</aside>
  <section className="supermarket-products-section"><div className="supermarket-section-heading"><div><span>MARKET SQUARE INSPIRED CATALOGUE</span><h2>{category}</h2><p>{items.length} products to browse</p></div><button className="mobile-cart-link" onClick={()=>setShowCart(true)}><ShoppingBasket size={16}/> Basket ({count})</button></div>
- <div className="supermarket-product-grid">{items.map(p=><article className="supermarket-product" key={p.id}><div className="supermarket-product-art"><span>{p.category==='Fresh food'?'🥬':p.category==='Beverages'?'🥤':p.category==='Body care'?'🧴':p.category==='Home care'?'🧼':p.category==='Bakery'?'🍞':p.category==='Prepared food'?'🍲':p.category==='Dairy & chilled'?'🥛':p.category==='Baby care'?'🍼':p.category==='Snacks & confectionery'?'🍪':p.category==='Wet groceries'?'🫙':'🛒'}</span><small>{p.source==='listed'?'MARKET SQUARE LISTING':'PRICE ESTIMATE'}</small></div><div className="supermarket-product-info"><span>{p.category}</span><h3>{p.name}</h3><p>{p.size}</p><div><strong>{money(p.price)}</strong><button onClick={()=>add(p)} aria-label={'Add '+p.name+' to basket'}><Plus size={16}/> Add</button></div></div></article>)}</div>
+ <div className="supermarket-product-grid">{items.map(p=><article className="supermarket-product" key={p.id}><div className="supermarket-product-art"><span>{p.category==='Fresh food'?'🥬':p.category==='Dry groceries'?'🥫':p.category==='Body care'?'🧴':p.category==='Non-food'?'🧼':p.category==='Appliance & tools'?'🔌':p.category==='Wet groceries'?'🫙':'🛒'}</span><small>{p.source==='listed'?'MARKET SQUARE LISTING':'PRICE ESTIMATE'}</small></div><div className="supermarket-product-info"><span>{p.category}</span><h3>{p.name}</h3><p>{p.size}</p><div><strong>{money(p.price)}</strong><button onClick={()=>add(p)} aria-label={'Add '+p.name+' to basket'}><Plus size={16}/> Add</button></div></div></article>)}</div>
  {items.length===0&&<div className="supermarket-empty"><Search size={24}/><b>No matching products</b><p>Try another search or choose a different category.</p></div>}</section>
  <aside className="supermarket-basket-panel"><div className="basket-panel-title"><div><ShoppingBasket size={19}/><b>Your basket</b></div><span>{count} items</span></div>{!lines.length?<div className="basket-empty"><ShoppingBasket size={28}/><b>Your basket is empty</b><p>Add products to start building your supermarket list.</p></div>:<div className="basket-lines">{lines.map(l=><div className="basket-line" key={l.product.id}><div><b>{l.product.name}</b><small>{l.product.size}</small><strong>{money(l.product.price*l.quantity)}</strong></div><div className="basket-quantity"><button onClick={()=>change(l.product.id,-1)} aria-label="Reduce quantity"><Minus size={13}/></button><b>{l.quantity}</b><button onClick={()=>change(l.product.id,1)} aria-label="Increase quantity"><Plus size={13}/></button><button className="basket-remove" onClick={()=>change(l.product.id,-l.quantity)} aria-label="Remove item"><Trash2 size={13}/></button></div></div>)}</div>}<div className="basket-total"><div><span>Subtotal</span><b>{money(total)}</b></div><div><span>Budget</span><b>{limit?money(limit):'Not set'}</b></div><div className={limit&&total>limit?'basket-over':'basket-under'}><span>{limit&&total>limit?'Over budget':'Remaining'}</span><b>{limit?money(Math.abs(limit-total)):'—'}</b></div><small><Info size={13}/> Before delivery or checkout fees.</small><button onClick={()=>setCart({})} disabled={!lines.length}>Clear basket</button></div></aside></div>
  <footer className="supermarket-disclaimer"><Info size={15}/><p><b>Catalogue and pricing note:</b> Products marked “Market Square listing” were found in publicly visible MarketSquare listings. Other products and prices are planning estimates. Availability and prices vary by branch and date. This is a shopping planner, not MarketSquare checkout.</p></footer>
