@@ -10,6 +10,7 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Progress } from '@/components/ui/progress';
 import { createPlan, dayNames, groceriesFor, type Meal, type Preferences, swapMeal, weekLabel } from './planner';
 import { stateProfiles, states } from './state-profiles';
+import Supermarket from './supermarket';
 
 const money=(value:number)=>`₦${Math.round(value).toLocaleString('en-NG')}`;
 const categories=['Staples & swallow','Meat, fish & eggs','Soup & produce','Pantry top-ups'];
@@ -76,6 +77,8 @@ export default function Home(){
       <p className="market-choice-footnote">You can return here whenever you want to plan a different kind of shop.</p>
     </section>
   </main>;
+
+  if(marketType==='supermarket'&&!showMarketChoice)return <Supermarket onBack={()=>{setMarketType(null);setShowMarketChoice(true)}}/>;
 
   if(!onboarded||showSetup)return <main className="onboarding-shell">
     <section className="onboarding-copy"><div className="ingredient-journey" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path className="journey-guide" d="M72 11 Q94 24 30 37 Q4 52 76 63 Q96 78 34 90"/></svg><div className="journey-particles">{journeyTrailPoints.map((point,index)=><span className="journey-particle" data-progress={point.p} key={point.p} style={{left:`${point.x}%`,top:`${point.y}%`,transform:`translate(-50%,-50%) rotate(${index%2?18:-14}deg)`}}><Image src="/ingredient-trail-v2.png" alt="" width={58} height={78}/></span>)}</div><div className="journey-orb"><div className="journey-ball"><Image src="/meals/jollof-fried.jpg" alt="" width={160} height={160}/></div></div></div><div className="brand"><Image className="brand-mark" src="/use-less-mark.svg" alt="" width={64} height={64}/><span className="brand-name">Use Less</span><small>BETA</small></div><div className="onboarding-food-collage" aria-label="A selection of Nigerian meals"><figure className="food-card food-card-main"><Image src="/meals/jollof-fried.jpg" alt="Nigerian jollof rice with chicken" width={500} height={500} preload/><figcaption><b>7 dinners</b><span>planned together</span></figcaption></figure><figure className="food-card food-card-side"><Image src="/meals/egusi.jpg" alt="Egusi soup with eba" width={300} height={300}/></figure><figure className="food-card food-card-small"><Image src="/meals/beans-plantain.jpg" alt="Beans and fried plantain" width={300} height={300}/></figure><span className="naira-stamp">₦<small>BUY SMARTER</small></span></div><div className="intro-block"><span className="eyebrow"><Sparkles/> SPEND WITH INTENTION</span><h1>Make your food money go further.</h1><p>A working Nigerian meal planner that sizes the shop to your household and weekly limit.</p><div className="promise-row"><span><Check/> Budget-aware meals</span><span><Check/> Auto-built grocery list</span><span><Check/> Editable prices</span></div></div><p className="privacy-note">Private MVP · Your plan stays on this device.</p></section>
